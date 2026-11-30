@@ -1,6 +1,8 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
 ## Unreleased
+
+## 2.6.1
 - **Fair play notice** at the top of the options page (and in About): the addon follows the game's rules, only shows what the game already tells you, every action needs your own click. MilkshaksonUI v12.
 
 ## 2.6.0

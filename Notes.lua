@@ -4,6 +4,13 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "2.6.1",
+      en = {
+        "**Fair play notice** in Options and About: the addon follows the game's rules and every action needs your own click.",
+      },
+      pt = {
+        "**Aviso de fair play** nas Opções e no Sobre: o addon segue as regras do jogo e toda ação precisa do seu clique.",
+      } },
     { v = "2.6.0",
       en = {
         "**No lure?** While you fish with no lure on the pole, a pulsing lure icon with **No lure!** shows where the pole icon sits.",
