@@ -19,6 +19,9 @@
 
 > Requires enemy nameplates for the mirror (default key `V`).
 
+## Fair play
+This addon follows the game's rules: it only shows what the game already tells you, and every action needs your own click. No automation, no unfair advantage: play fair and respect the other players.
+
 ## Commands
 | Command | |
 | --- | --- |
@@ -54,6 +57,9 @@ CurseForge app, or download the zip from [Releases](../../releases) and extract 
 - Mova e redimensione o espelho, o Nat e a vara; cores da **Aliança / Horda**; **Novidades** a cada atualização; inglês e português.
 
 > O espelho precisa das placas de nome inimigas (tecla padrão `V`).
+
+### Jogo limpo
+Este addon segue as regras do jogo: só mostra o que o próprio jogo já informa, e toda ação precisa do seu clique. Sem automação, sem vantagem injusta: jogue limpo e respeite os outros jogadores.
 
 **Comandos:** `/rv` (`/mrv`, `/runaway`) status e ajuda · `/rv test` prévia com o seu alvo · `/rv config` opções
 

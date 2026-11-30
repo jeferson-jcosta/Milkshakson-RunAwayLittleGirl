@@ -7,6 +7,7 @@ function ns:BuildOptions(db)
     if not UI then return end
 
     local p = UI:NewPanel("Run Away Little Girl", L.CFG_DESC)
+    if UI.FairPlay then UI:FairPlay(p, ns.localeCode) end -- fair play notice (all Milkshakson addons)
 
     UI:Section(p, L.CFG_ACTIVATION)
     UI:Note(p, L.CFG_TRIGGER)
