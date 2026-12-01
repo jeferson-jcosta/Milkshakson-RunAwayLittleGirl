@@ -1,6 +1,8 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
 ## Unreleased
+
+- **What's new window redesigned:** header in the addon's theme color with its icon, a card per version, headings, quotes and bullets (shared MilkshaksonUI v13). README with emoji headings.
 - **Theme switch on the mirror** (faction crest, next to the close button in test / move mode): click Alliance / Horde, right click back to your faction. Shared Theme.lua updated.
 
 ## 2.6.1
