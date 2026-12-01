@@ -302,6 +302,15 @@ closeBtn:SetScript("OnEnter", function(self)
     GameTooltip:Show()
 end)
 closeBtn:SetScript("OnLeave", GameTooltip_Hide)
+-- Theme switch (faction crest) left of the close button, shown with it.
+local themeBtn = ns.Theme and ns.Theme:Switch(mirror)
+if themeBtn then
+    themeBtn:SetSize(18, 18)
+    themeBtn:SetPoint("RIGHT", closeBtn, "LEFT", -4, 0)
+    themeBtn:SetFrameLevel(mirror:GetFrameLevel() + 20)
+    themeBtn:Hide()
+    mirror.themeBtn = themeBtn
+end
 local escapedUntil
 
 local function UpdateRunning()
@@ -487,6 +496,7 @@ ns.PlayLaugh = PlayLaugh
 local function Tick()
     if not db then return end
     closeBtn:SetShown(testMode or (moveMode and not active))
+    if themeBtn then themeBtn:SetShown(closeBtn:IsShown()) end
 
     if testMode then
         local unit = Safe(UnitExists, "target") and "target" or "player"
