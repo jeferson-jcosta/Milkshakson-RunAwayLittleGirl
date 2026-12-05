@@ -1,5 +1,8 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
+## Unreleased
+- **Laugh after every chase** (Options, on by default): your character also laughs when you run away from mobs and they give up on you, even when your health was not low (no mirror). Not when you kill them or die.
+
 ## 2.7.0
 
 - **Windows fit your monitor:** on a smaller screen (or a bigger UI scale) a window bigger than the screen gets smaller / scaled down to fit and stays inside the screen; again when the resolution or UI scale changes (shared MilkshaksonUI v14).

@@ -16,6 +16,7 @@ function ns:BuildOptions(db)
     UI:Check(p, L.CFG_SOUND, L.CFG_SOUND_TIP, function() return db.sound end, function(v) db.sound = v end)
     UI:Buttons(p, { { L.CFG_WOLF_TRY, function() if ns.PlayWolf then ns.PlayWolf() end end } })
     UI:Check(p, L.CFG_LAUGH, L.CFG_LAUGH_TIP, function() return db.escapeLaugh end, function(v) db.escapeLaugh = v end)
+    UI:Check(p, L.CFG_LAUGH_ALWAYS, L.CFG_LAUGH_ALWAYS_TIP, function() return db.alwaysLaugh end, function(v) db.alwaysLaugh = v end)
     UI:Buttons(p, { { L.CFG_LAUGH_TRY, function() if ns.PlayLaugh then ns.PlayLaugh() end end } })
 
     UI:Section(p, L.CFG_MIRROR)

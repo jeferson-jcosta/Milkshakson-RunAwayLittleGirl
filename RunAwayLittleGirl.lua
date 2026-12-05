@@ -14,6 +14,7 @@ local defaults = {
     secs = 2,         -- ...after running this many seconds
     sound = true,
     escapeLaugh = true, -- your character's laugh when you get away
+    alwaysLaugh = true, -- laugh after any chase you run away from, even without low health
     requireRunning = true, -- off: show at low health even when standing still
     locked = false,   -- when false the mirror can be dragged whenever it is visible
     pos = nil,        -- {left, top} relative to UIParent; nil = next to the player frame
@@ -312,6 +313,8 @@ if themeBtn then
     mirror.themeBtn = themeBtn
 end
 local escapedUntil
+-- A chase without the mirror (health not low): you ran while mobs chased you.
+local chaseUnits, chased = {}, false
 
 local function UpdateRunning()
     -- Only movement inside combat counts (walking up to a mob before the pull doesn't).
@@ -493,6 +496,31 @@ local function PlayLaugh()
 end
 ns.PlayLaugh = PlayLaugh
 
+-- Chases that never showed the mirror: laugh when the mobs give up on you
+-- (they leash / lose you), not when you kill them or die.
+local function TrackChase(inCombat)
+    if active or not db.alwaysLaugh then
+        chased = false; wipe(chaseUnits)
+        return
+    end
+    local chasers = (inCombat and (chased or IsFleeing())) and FindChasers() or nil
+    if chasers and #chasers > 0 then
+        chased = true
+        wipe(chaseUnits)
+        for i, c in ipairs(chasers) do chaseUnits[i] = c.unit end
+        return
+    end
+    if not chased then return end
+    chased = false
+    local killed = false
+    for _, u in ipairs(chaseUnits) do
+        if Safe(UnitExists, u) and Safe(UnitIsDead, u) then killed = true end
+    end
+    wipe(chaseUnits)
+    if killed or Safe(UnitIsDeadOrGhost, "player") then return end
+    PlayLaugh()
+end
+
 local function Tick()
     if not db then return end
     closeBtn:SetShown(testMode or (moveMode and not active))
@@ -524,6 +552,7 @@ local function Tick()
     elseif Safe(UnitAffectingCombat, "player") then
         LogState("active")
     end
+    TrackChase(Safe(UnitAffectingCombat, "player"))
 
     if active then
         local chasers = FindChasers()

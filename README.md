@@ -6,7 +6,7 @@
 
 ## 🪞 Rearview mirror
 - When the game's **low-health warning** fires while you flee, a mirror shows the mobs still chasing you: 3D model, name, health bar, *on you*.
-- The Big Bad Wolf's line when it appears, your character's laugh when you **get away** (both optional).
+- The Big Bad Wolf's line when it appears, your character's laugh when you **get away** — also after any chase you run from, even without low health (all optional).
 
 ## 🎣 Fishing assistant
 - **Nat Pagle** (animated) and your pole in the middle of the screen while a pole is equipped and you are **not fishing** — so you never fight with a fishing pole.
@@ -45,7 +45,7 @@ CurseForge app, or download the zip from [Releases](../../releases) and extract 
 
 ### 🪞 Retrovisor
 - Quando o **aviso de vida baixa** do jogo dispara enquanto você foge, um espelho mostra os mobs que ainda te perseguem: modelo 3D, nome, vida, *em você*.
-- A fala do Lobo Mau quando aparece e a risada do seu personagem quando você **escapa** (opcionais).
+- A fala do Lobo Mau quando aparece e a risada do seu personagem quando você **escapa** — também depois de qualquer perseguição, mesmo sem vida baixa (opcionais).
 
 ### 🎣 Assistente de pesca
 - **Nat Pagle** (animado) e a sua vara no meio da tela com a vara equipada e **sem pescar** — para nunca lutar de vara na mão.
