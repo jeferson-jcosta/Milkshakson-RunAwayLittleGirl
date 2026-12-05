@@ -4,6 +4,17 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "2.7.0",
+      en = {
+        "**Theme switch on the mirror** (in test / move mode): Alliance / Horde, right click back to your faction.",
+        "**Windows fit your monitor** on smaller screens.",
+        "**What's new** window redesigned.",
+      },
+      pt = {
+        "**Troca de tema no espelho** (no modo teste / mover): Aliança / Horda, botão direito volta à sua facção.",
+        "**Janelas cabem no monitor** em telas menores.",
+        "Janela de **novidades** redesenhada.",
+      } },
     { v = "2.6.1",
       en = {
         "**Fair play notice** in Options and About: the addon follows the game's rules and every action needs your own click.",
