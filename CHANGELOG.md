@@ -1,6 +1,6 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
-## Unreleased
+## 2.8.0
 - **Fix: game freeze / "C stack overflow" with Nat Pagle.** Showing Nat's model made the game reload it, which showed it again, endlessly. It no longer loops.
 - **Laugh after every chase** (Options, on by default): your character also laughs when you run away from mobs and they give up on you, even when your health was not low (no mirror). Not when you kill them or die.
 

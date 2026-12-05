@@ -4,6 +4,15 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "2.8.0",
+      en = {
+        "**Laugh after every chase** (Options, on by default): your character also laughs when you run away from mobs and they give up on you, even when your health was not low. Not when you kill them or die.",
+        "**Game freeze with Nat Pagle** (\"C stack overflow\" when starting or stopping fishing): it no longer loops.",
+      },
+      pt = {
+        "**Rir depois de toda perseguição** (Opções, ligado por padrão): seu personagem também ri quando você foge dos mobs e eles desistem, mesmo sem vida baixa. Não quando você os mata ou morre.",
+        "Correção: **travamento com o Nat Pagle** (\"C stack overflow\" ao começar ou parar de pescar): não entra mais em loop.",
+      } },
     { v = "2.7.0",
       en = {
         "**Theme switch on the mirror** (in test / move mode): Alliance / Horde, right click back to your faction.",
