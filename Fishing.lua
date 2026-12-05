@@ -103,12 +103,18 @@ Next = function()
     end
 end
 
+-- Showing a model fires OnModelLoaded again at once on this client, so this handler
+-- must never Show it (that looped: C stack overflow, game freeze). Only hide if Nat is off.
+local inLoad = false
 model:SetScript("OnModelLoaded", function()
+    if inLoad then return end
+    inLoad = true
     loaded = true
     local db = RunAwayLittleGirlDB
-    model:SetShown(not (db and db.fishingNat == false))
+    if db and db.fishingNat == false and model:IsShown() then model:Hide() end
     Note("loaded")
     Pose()
+    inLoad = false
 end)
 
 -- every 8-15 s he talks, waves or cheers for a moment, then goes back to fishing
@@ -310,7 +316,9 @@ function ns.UpdateFishing()
     frame:SetShown(on and true or false)
     natBox:SetShown(nat)
     if on and nat then
-        if try == 0 then Next() elseif loaded then model:Show(); Pose() end
+        local wasShown = model:IsShown()
+        if not wasShown then model:Show() end
+        if try == 0 then Next() elseif loaded and not wasShown then Pose() end
     else
         model:Hide()
     end
