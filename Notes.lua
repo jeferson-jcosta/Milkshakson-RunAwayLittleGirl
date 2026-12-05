@@ -4,6 +4,13 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "2.9.0",
+      en = {
+        "**Re-equip your weapons:** while the fishing pole is equipped, a button under the pole icon shows the weapons you had before (remembered per character). One click puts them back, in combat too. Options > Fishing (on).",
+      },
+      pt = {
+        "**Reequipar suas armas:** com a vara de pesca equipada, um botão sob o ícone da vara mostra as armas que você usava antes (guardadas por personagem). Um clique as recoloca, em combate também. Opções > Pesca (ligado).",
+      } },
     { v = "2.8.0",
       en = {
         "**Laugh after every chase** (Options, on by default): your character also laughs when you run away from mobs and they give up on you, even when your health was not low. Not when you kill them or die.",

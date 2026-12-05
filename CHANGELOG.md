@@ -1,6 +1,6 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
-## Unreleased
+## 2.9.0
 - **Re-equip your weapons** (Fishing, on by default): while the fishing pole is equipped, a button under the pole icon shows the weapons you had before (remembered per character). One click puts them back, in combat too.
 
 ## 2.8.0
