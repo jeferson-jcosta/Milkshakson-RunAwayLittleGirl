@@ -12,6 +12,7 @@
 - **Nat Pagle** (animated) and your pole in the middle of the screen while a pole is equipped and you are **not fishing** — so you never fight with a fishing pole.
 - **Warning sound** in combat or after a minute without fishing (horn, alarm, raid warning or spoken).
 - **No lure!** while you fish without a lure on the pole.
+- **Re-equip button** under the pole: shows the weapons you had before; one click puts them back (in combat too).
 - **Skill up:** the new level rises in blue from the middle of the screen (professions, fishing only, or every skill).
 
 ## 🎨 Your way
@@ -51,6 +52,7 @@ CurseForge app, or download the zip from [Releases](../../releases) and extract 
 - **Nat Pagle** (animado) e a sua vara no meio da tela com a vara equipada e **sem pescar** — para nunca lutar de vara na mão.
 - **Aviso sonoro** em combate ou depois de um minuto sem pescar (corneta, alarme, aviso de raide ou falado).
 - **Sem isca!** enquanto você pesca sem isca na vara.
+- **Botão de reequipar** sob a vara: mostra as armas que você usava antes; um clique as recoloca (em combate também).
 - **Habilidade subiu:** o novo nível sobe em azul do meio da tela (profissões, só pesca, ou todas).
 
 ### 🎨 Do seu jeito

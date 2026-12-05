@@ -25,6 +25,7 @@ local defaults = {
     fishingNat = true,  -- Nat Pagle in the middle of the screen while a fishing pole is equipped
     fishingIcon = true, -- the fishing pole icon there
     fishingLocked = true, -- off: Nat and the pole can be dragged and resized (both shown to place them)
+    fishingReequip = true, -- button under the pole: your weapons from before, one click puts them back
     fishingLure = true, -- while fishing with no lure on the pole: pulsing lure icon + "No lure!"
     fishingIdle = true, -- warning sound after a minute with the pole equipped and no fishing
     fishingSound = "failed", -- failed (quest failed horn) / alarm / raid

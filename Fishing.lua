@@ -322,6 +322,7 @@ function ns.UpdateFishing()
     else
         model:Hide()
     end
+    if ns.SyncReequip then ns.SyncReequip() end
 end
 
 -- Test everything: Nat and the pole for 8 s (even without a pole equipped) and the warning.
@@ -334,6 +335,136 @@ function ns.FishingTest()
         C_Timer.After(8, function() testing = false; ns.UpdateFishing(); ns.UpdateLure() end)
     end
 end
+
+---------------------------------------------------------------------------
+-- Re-equip: the weapons you had before the pole (main hand + off hand) are
+-- remembered per character (db.prevWeapons[name-realm] = { mh, oh }); while the
+-- pole is on, a button under the pole icon shows them; one click puts them back
+-- (the game's own /equipslot in a secure macro button: your click, one swap;
+-- works in combat too). Option db.fishingReequip (on).
+-- The button is placed by coordinates on UIParent, never anchored to our frames
+-- (an anchored-to frame turns protected in combat), and only changed out of combat.
+---------------------------------------------------------------------------
+local function CharKey()
+    local n = UnitName and UnitName("player")
+    local r = GetRealmName and GetRealmName()
+    return n and (n .. "-" .. (r or "")) or nil
+end
+
+function ns.PrevWeapons()
+    local db, key = RunAwayLittleGirlDB, CharKey()
+    local t = db and key and type(db.prevWeapons) == "table" and db.prevWeapons[key]
+    if type(t) == "table" and t.mh then return t end
+    return nil
+end
+
+-- Remember what is in the hands now (only when it is not the pole).
+function ns.SnapshotWeapons()
+    local db, key = RunAwayLittleGirlDB, CharKey()
+    if not (db and key) or ns.FishingPoleEquipped() then return end
+    local mh = GetInventoryItemID and GetInventoryItemID("player", 16)
+    if not mh then return end
+    db.prevWeapons = type(db.prevWeapons) == "table" and db.prevWeapons or {}
+    db.prevWeapons[key] = { mh = mh, oh = GetInventoryItemID("player", 17) }
+end
+
+-- Equipping a two-hander fires the off-hand change first, sometimes: snapshot a
+-- moment later, and only if the pole did not come in meanwhile.
+local snapGen = 0
+local function SnapshotSoon()
+    snapGen = snapGen + 1
+    local mine = snapGen
+    if C_Timer and C_Timer.After then
+        C_Timer.After(1, function() if mine == snapGen then ns.SnapshotWeapons() end end)
+    else
+        ns.SnapshotWeapons()
+    end
+end
+
+local function ItemIcon(id)
+    if C_Item and C_Item.GetItemIconByID then
+        local ok, t = pcall(C_Item.GetItemIconByID, id)
+        if ok and t then return t end
+    end
+    return (GetItemIcon and GetItemIcon(id)) or "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+
+local RE_ICON = 26
+local re = CreateFrame("Button", "RunAwayLittleGirlReequip", UIParent, "SecureActionButtonTemplate")
+re:SetFrameStrata("MEDIUM")
+re:RegisterForClicks("AnyUp", "AnyDown")
+re:SetAttribute("type", "macro")
+re.icons = {}
+for i = 1, 2 do
+    local ring = re:CreateTexture(nil, "ARTWORK", nil, 1)
+    ring:SetSize(RE_ICON + 2, RE_ICON + 2)
+    ring:SetColorTexture(0.85, 0.68, 0.25, 0.9)
+    local t = re:CreateTexture(nil, "ARTWORK", nil, 2)
+    t:SetSize(RE_ICON - 2, RE_ICON - 2)
+    t:SetPoint("CENTER", ring, "CENTER")
+    pcall(t.SetTexCoord, t, 0.08, 0.92, 0.08, 0.92)
+    re.icons[i] = { ring = ring, tex = t }
+end
+re.label = re:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+re.label:SetPoint("TOP", re, "TOP", 0, 0)
+local reHl = re:CreateTexture(nil, "HIGHLIGHT")
+reHl:SetAllPoints()
+reHl:SetColorTexture(1, 1, 1, 0.08)
+re:SetScript("OnEnter", function(self)
+    local w = ns.PrevWeapons()
+    GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+    GameTooltip:SetText(ns.L.REEQUIP, 1, 0.82, 0)
+    if w then
+        for _, id in ipairs({ w.mh, w.oh }) do
+            local name, link = GetItemInfo and GetItemInfo(id)
+            GameTooltip:AddLine(link or name or ("item:" .. id), 1, 1, 1)
+        end
+    end
+    GameTooltip:AddLine(ns.L.REEQUIP_TIP, 0.6, 0.6, 0.6, true)
+    GameTooltip:Show()
+end)
+re:SetScript("OnLeave", function() GameTooltip:Hide() end)
+re:Hide()
+frame.reequip = re
+
+local rePending = false
+function ns.SyncReequip()
+    if InCombatLockdown and InCombatLockdown() then rePending = true; return end
+    rePending = false
+    local db = RunAwayLittleGirlDB
+    local w = ns.PrevWeapons()
+    local show = db and db.fishingReequip ~= false and w and (testing or ns.FishingPoleEquipped())
+    if not show then re:Hide(); return end
+    local ids = { w.mh, w.oh }
+    local n = w.oh and 2 or 1
+    local macro = "/equipslot 16 item:" .. w.mh
+    if w.oh then macro = macro .. "\n/equipslot 17 item:" .. w.oh end
+    re:SetAttribute("macrotext", macro)
+    re.label:SetText(ns.L.REEQUIP)
+    for i, ic in ipairs(re.icons) do
+        local on = i <= n
+        ic.ring:SetShown(on); ic.tex:SetShown(on)
+        if on then
+            ic.tex:SetTexture(ItemIcon(ids[i]))
+            ic.ring:ClearAllPoints()
+            ic.ring:SetPoint("BOTTOM", re, "BOTTOM", (i - (n + 1) / 2) * (RE_ICON + 6), 1)
+        end
+    end
+    local w2 = math.max(n * (RE_ICON + 6), (tonumber(re.label:GetStringWidth()) or 60) + 8)
+    local h2 = RE_ICON + 4 + 14
+    -- under the pole icon (its spot also when the icon option is off)
+    local k = (tonumber(badge:GetEffectiveScale()) or 1) / (tonumber(UIParent:GetEffectiveScale()) or 1)
+    local cx, by = tonumber((badge:GetCenter())), tonumber(badge:GetBottom())
+    if not (cx and by) then
+        local ux, uy = UIParent:GetCenter()
+        cx, by, k = (tonumber(ux) or 0) + POLE_DEF.x, (tonumber(uy) or 0) + POLE_DEF.y - POLE_DEF.h / 2, 1
+    end
+    re:ClearAllPoints()
+    re:SetPoint("TOP", UIParent, "BOTTOMLEFT", cx * k, by * k - 6)
+    re:SetSize(w2, h2)
+    re:Show()
+end
+ns.ReequipPending = function() return rePending end
 
 ---------------------------------------------------------------------------
 -- Warnings with the pole equipped (option db.fishingIdle, on):
@@ -430,6 +561,7 @@ ev:RegisterEvent("UNIT_SPELLCAST_CHANNEL_START")
 ev:RegisterEvent("UNIT_SPELLCAST_CHANNEL_STOP")
 pcall(ev.RegisterEvent, ev, "UNIT_INVENTORY_CHANGED")
 ev:RegisterEvent("PLAYER_REGEN_DISABLED")
+ev:RegisterEvent("PLAYER_REGEN_ENABLED")
 ev:SetScript("OnEvent", function(_, event, slot)
     if event == "UNIT_INVENTORY_CHANGED" then
         if slot == "player" then ns.UpdateLure() end
@@ -444,8 +576,13 @@ ev:SetScript("OnEvent", function(_, event, slot)
         IdleTick()
         return
     end
-    if event == "PLAYER_EQUIPMENT_CHANGED" and slot ~= 16 then return end
-    if event == "PLAYER_ENTERING_WORLD" then ns.FishingPlace() end
+    if event == "PLAYER_REGEN_ENABLED" then
+        if ns.ReequipPending() then ns.SyncReequip() end
+        return
+    end
+    if event == "PLAYER_EQUIPMENT_CHANGED" and slot ~= 16 and slot ~= 17 then return end
+    if event == "PLAYER_ENTERING_WORLD" then ns.FishingPlace(); ns.SnapshotWeapons()
+    elseif not ns.FishingPoleEquipped() then SnapshotSoon() end
     PoleChanged()
     ns.UpdateFishing()
 end)
