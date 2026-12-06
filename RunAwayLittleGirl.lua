@@ -14,7 +14,7 @@ local defaults = {
     secs = 2,         -- ...after running this many seconds
     sound = true,
     escapeLaugh = true, -- your character's laugh when you get away
-    alwaysLaugh = true, -- laugh after any chase you run away from, even without low health
+    alwaysLaugh = true, -- laugh after a fight you run away from, even without low health (not after mere aggro)
     requireRunning = true, -- off: show at low health even when standing still
     locked = false,   -- when false the mirror can be dragged whenever it is visible
     pos = nil,        -- {left, top} relative to UIParent; nil = next to the player frame
@@ -499,6 +499,30 @@ ns.PlayLaugh = PlayLaugh
 
 -- Chases that never showed the mirror: laugh when the mobs give up on you
 -- (they leash / lose you), not when you kill them or die.
+-- A real fight, not just aggro: a mob hit you (or missed / you dodged), you
+-- swung at it, or cast something at a hostile target. Reset when a new combat
+-- starts. Only the game's own events (no combat log, no health values).
+local fought = false
+local fight = CreateFrame("Frame")
+if fight.RegisterUnitEvent then pcall(fight.RegisterUnitEvent, fight, "UNIT_COMBAT", "player")
+else pcall(fight.RegisterEvent, fight, "UNIT_COMBAT") end
+pcall(fight.RegisterEvent, fight, "PLAYER_ENTER_COMBAT")
+if fight.RegisterUnitEvent then pcall(fight.RegisterUnitEvent, fight, "UNIT_SPELLCAST_SUCCEEDED", "player")
+else pcall(fight.RegisterEvent, fight, "UNIT_SPELLCAST_SUCCEEDED") end
+fight:RegisterEvent("PLAYER_REGEN_DISABLED")
+fight:SetScript("OnEvent", function(_, event, unit, action)
+    if event == "PLAYER_REGEN_DISABLED" then fought = false; return end
+    if event == "PLAYER_ENTER_COMBAT" then fought = true; return end
+    if not issecret(unit) and unit ~= "player" then return end
+    if event == "UNIT_COMBAT" then
+        if not issecret(action) and action == "HEAL" then return end -- being healed is not a fight
+        fought = true
+    elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
+        if Safe(UnitAffectingCombat, "player") and Safe(UnitCanAttack, "player", "target") then fought = true end
+    end
+end)
+ns.Fought = function() return fought end
+
 local function TrackChase(inCombat)
     if active or not db.alwaysLaugh then
         chased = false; wipe(chaseUnits)
@@ -518,7 +542,9 @@ local function TrackChase(inCombat)
         if Safe(UnitExists, u) and Safe(UnitIsDead, u) then killed = true end
     end
     wipe(chaseUnits)
-    if killed or Safe(UnitIsDeadOrGhost, "player") then return end
+    local wasFight = fought
+    fought = false
+    if killed or not wasFight or Safe(UnitIsDeadOrGhost, "player") then return end
     PlayLaugh()
 end
 
