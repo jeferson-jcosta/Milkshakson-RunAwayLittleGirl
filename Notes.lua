@@ -4,6 +4,13 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "2.9.1",
+      en = {
+        "**Laugh when you run from a fight:** without low health your character now laughs only after a real fight (a mob hit you or you attacked) that you ran away from, not when you just pulled aggro running by and the mob gave up. The original laugh (low health warning + you got away) is unchanged.",
+      },
+      pt = {
+        "Correção: **rir quando você foge de uma luta:** sem vida baixa seu personagem agora só ri depois de uma luta de verdade (um mob te acertou ou você atacou) da qual você fugiu, não quando você só passou puxando o aggro e o mob desistiu. A risada original (aviso de vida baixa + você escapou) continua igual.",
+      } },
     { v = "2.9.0",
       en = {
         "**Re-equip your weapons:** while the fishing pole is equipped, a button under the pole icon shows the weapons you had before (remembered per character). One click puts them back, in combat too. Options > Fishing (on).",
