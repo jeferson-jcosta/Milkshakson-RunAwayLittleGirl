@@ -617,7 +617,9 @@ local function Tick()
     mirror:Hide()
 end
 
-C_Timer.NewTicker(TICK, Tick)
+-- (timed: RunAwayLittleGirlDB.perf, to find lag)
+ns.perf = MilkshaksonUI and MilkshaksonUI.Perf and MilkshaksonUI:Perf() or nil
+C_Timer.NewTicker(TICK, ns.perf and ns.perf:Wrap("mirror tick", Tick) or Tick)
 
 ---------------------------------------------------------------------------
 -- Events
@@ -637,6 +639,7 @@ events:SetScript("OnEvent", function(_, event, arg1)
         if arg1 ~= ADDON then return end
         RunAwayLittleGirlDB = RunAwayLittleGirlDB or {}
         db = RunAwayLittleGirlDB
+        if ns.perf then ns.perf:Attach(db) end
         for k, v in pairs(defaults) do
             if db[k] == nil then db[k] = v end
         end

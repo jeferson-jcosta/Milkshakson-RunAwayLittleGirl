@@ -1,5 +1,8 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
+## Unreleased
+- **Translation packs:** a separate addon (for example "Milkshakson-Translations") can add a new language without changing this one; the language picker in the options lists it (shared MilkshaksonUI v15, see README).
+
 ## 2.9.1
 - **Laugh when you run from a fight** (was "after every chase"): without low health it now laughs only after a real fight (a mob hit you or you attacked) that you ran away from, not when you just pulled aggro running by and the mob gave up. The original laugh (low health warning + you got away) is unchanged.
 
