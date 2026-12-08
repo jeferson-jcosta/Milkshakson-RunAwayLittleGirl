@@ -4,6 +4,13 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "2.9.2",
+      en = {
+        "**Translation packs:** a separate addon can add a new language; the language picker lists it.",
+      },
+      pt = {
+        "**Pacotes de tradução:** um addon separado pode adicionar um idioma novo; o seletor de idioma mostra ele.",
+      } },
     { v = "2.9.1",
       en = {
         "**Laugh when you run from a fight:** without low health your character now laughs only after a real fight (a mob hit you or you attacked) that you ran away from, not when you just pulled aggro running by and the mob gave up. The original laugh (low health warning + you got away) is unchanged.",
