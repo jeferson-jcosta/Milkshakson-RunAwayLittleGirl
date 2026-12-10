@@ -110,11 +110,18 @@ local mirror = CreateFrame("Frame", "RunAwayLittleGirlMirror", UIParent, "Backdr
 mirror:SetSize(SLOT_W * MAX_SLOTS + 24, SLOT_H + 40)
 mirror:SetFrameStrata("HIGH")
 
--- Default spot: right under the player's unit frame (follows it if moved in Edit Mode).
+-- Default spot: right under the player's unit frame. Placed by coordinates on
+-- UIParent, never anchored to PlayerFrame: a frame anchored to a protected
+-- frame becomes protected too, and showing/moving it in combat would be
+-- blocked by the game (which then blames this addon).
 local function DefaultPosition()
     mirror:ClearAllPoints()
-    if PlayerFrame then
-        mirror:SetPoint("TOPLEFT", PlayerFrame, "BOTTOMLEFT", 10, -4)
+    local pf = PlayerFrame
+    local left = pf and pf.GetLeft and pf:GetLeft()
+    local bottom = pf and pf.GetBottom and pf:GetBottom()
+    if type(left) == "number" and type(bottom) == "number" then
+        local k = (PlayerFrame:GetEffectiveScale() or 1) / (mirror:GetEffectiveScale() or 1)
+        mirror:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left * k + 10, bottom * k - 4)
     else
         mirror:SetPoint("TOP", UIParent, "TOP", 0, -40)
     end
