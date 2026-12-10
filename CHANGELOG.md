@@ -1,9 +1,5 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
-## Unreleased
-- **No more "blocked action" risk (shared MilkshaksonUI v16):** the addons' dialogs (copy link, confirmations) are their own windows; the game's popup system is never used (using it could make the game block one of its own actions, blame the addon and offer to disable it). If the game ever blocks something from a Milkshakson addon, the chat says which function, so it gets fixed.
-- The mirror's default spot under your portrait is set by position, not attached to the game's player frame (a frame attached to it could be blocked from showing in combat).
-
 ## 2.9.2
 - **Translation packs:** a separate addon (for example "Milkshakson-Translations") can add a new language without changing this one; the language picker in the options lists it (shared MilkshaksonUI v15, see README).
 
