@@ -6,10 +6,16 @@ function ns:BuildOptions(db)
     local UI = MilkshaksonUI
     if not UI then return end
 
-    local p = UI:NewPanel("Run Away Little Girl", L.CFG_DESC)
-    if UI.FairPlay then UI:FairPlay(p, ns.localeCode) end -- fair play notice (all Milkshakson addons)
+    local root = UI:NewPanel("Run Away Little Girl", L.CFG_DESC)
+    if UI.FairPlay then UI:FairPlay(root, ns.localeCode) end -- fair play notice (all Milkshakson addons)
+    -- settings grouped in tabs (lib v16; older lib: one long page with sections)
+    local function Tab(name, section)
+        if UI.Tab then return UI:Tab(root, name) end
+        UI:Section(root, section or name)
+        return root
+    end
 
-    UI:Section(p, L.CFG_ACTIVATION)
+    local p = Tab(L.CFG_ACTIVATION)
     UI:Note(p, L.CFG_TRIGGER)
     UI:Check(p, L.CFG_RUNNING, L.CFG_RUNNING_TIP, function() return db.requireRunning end, function(v) db.requireRunning = v end)
     UI:Slider(p, L.CFG_SECS, 0, 10, 0.5, "%.1f s", function() return db.secs end, function(v) db.secs = v end, L.CFG_SECS_TIP)
@@ -19,7 +25,7 @@ function ns:BuildOptions(db)
     UI:Check(p, L.CFG_LAUGH_ALWAYS, L.CFG_LAUGH_ALWAYS_TIP, function() return db.alwaysLaugh end, function(v) db.alwaysLaugh = v end)
     UI:Buttons(p, { { L.CFG_LAUGH_TRY, function() if ns.PlayLaugh then ns.PlayLaugh() end end } })
 
-    UI:Section(p, L.CFG_MIRROR)
+    p = Tab(L.CFG_MIRROR)
     UI:Check(p, L.CFG_LOCKED, L.CFG_LOCKED_TIP, function() return db.locked end, function(v) if ns.SetLocked then ns.SetLocked(v) end end)
     UI:Buttons(p, {
         { L.CFG_MOVE, function() SlashCmdList.RUNAWAYLITTLEGIRL("move") end, L.MOVE_ON },
@@ -28,7 +34,7 @@ function ns:BuildOptions(db)
         { L.CFG_RESET, function() SlashCmdList.RUNAWAYLITTLEGIRL("reset") end },
     })
 
-    UI:Section(p, L.CFG_FISHING)
+    p = Tab(L.CFG_FISHING)
     UI:Check(p, L.CFG_FISHING_NAT, L.CFG_FISHING_NAT_TIP, function() return db.fishingNat end,
         function(v) db.fishingNat = v; if ns.UpdateFishing then ns.UpdateFishing() end end)
     UI:Check(p, L.CFG_FISHING_ICON, L.CFG_FISHING_ICON_TIP, function() return db.fishingIcon end,
@@ -57,9 +63,9 @@ function ns:BuildOptions(db)
         function(v) db.skillUpText = v; if v ~= "off" and ns.FishingSkillUp then ns.FishingSkillUp(nil, 76) end end)
     UI:Buttons(p, { { L.CFG_FISHING_SKILLUP_TRY, function() if ns.FishingSkillUp then ns.FishingSkillUp(nil, 76) end end } })
 
+    p = Tab(L.TAB_GENERAL, L.CFG_LOOK)
     UI:Buttons(p, { { L.ABOUT, function() if ns.ShowAbout then ns:ShowAbout() end end }, { L.WHATS_NEW, function() if ns.ShowWhatsNew then ns:ShowWhatsNew(true) end end } })
-
-    UI:Section(p, L.CFG_LOOK)
+    if UI.Tab then UI:Section(p, L.CFG_LOOK) end
     UI:Note(p, L.CFG_THEME)
     UI:Radio(p, { { "auto", L.CFG_THEME_AUTO }, { "alliance", L.CFG_THEME_ALLIANCE }, { "horde", L.CFG_THEME_HORDE } },
         function() return db.theme or "auto" end, function(v) db.theme = v; ns.Theme:Apply() end)
@@ -69,8 +75,8 @@ function ns:BuildOptions(db)
 
     UI:Support(p)
 
-    ns.optionsPanel = p
-    ns.optionsCategory = UI:Register(p, "Run Away Little Girl")
+    ns.optionsPanel = root
+    ns.optionsCategory = UI:Register(root, "Run Away Little Girl")
 end
 
 function ns:OpenOptions()
