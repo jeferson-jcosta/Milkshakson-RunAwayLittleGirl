@@ -4,6 +4,13 @@
 local ADDON, ns = ...
 
 ns.NOTES = {
+    { v = "2.9.3",
+      en = {
+        "**Options in tabs:** the settings page is grouped by subject instead of one long page; the open tab is kept when you change the language.",
+      },
+      pt = {
+        "**Opções em abas:** a página de configurações fica agrupada por assunto, em vez de uma página longa; a aba aberta continua ao trocar o idioma.",
+      } },
     { v = "2.9.2",
       en = {
         "**Translation packs:** a separate addon can add a new language; the language picker lists it.",

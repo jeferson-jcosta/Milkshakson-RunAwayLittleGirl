@@ -1,6 +1,6 @@
 # Changelog - Milkshakson - Run Away Little Girl
 
-## Unreleased
+## 2.9.3
 - **Options in tabs:** the settings page is grouped in tabs (one subject per tab) instead of one long page; the open tab is kept when you change the language (shared MilkshaksonUI v16).
 
 ## 2.9.2
